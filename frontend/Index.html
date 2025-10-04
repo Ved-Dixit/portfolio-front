@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Video Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="video-container">
+        <!-- 
+          autoplay: Starts the video automatically.
+          muted:    Required by most browsers for autoplay to work.
+          loop:     Makes the video repeat after it ends.
+          playsinline: Prevents the video from going fullscreen on mobile devices.
+          id:       Used to select the video with JavaScript.
+        -->
+        <video autoplay playsinline id="background-video">
+            <source src="Untitled design copy.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- This bulletin bar will appear after the video ends -->
+    <div class="bulletin-bar" id="bulletin-bar">
+        <img src="unnamed.png" alt="Veronica" id="bulletin-image">
+        <p id="bulletin-text">
+            This is Mister Charles Ved's record manager. He will provide info about him.
+        </p>
+    </div>
+
+    <!-- Hidden container for the second message -->
+    <div id="second-message-container" style="display: none;">
+        Hello viewer, my self Charles and let me introduce to Ved. He is an exceptional coder with high-level business and project-related ideas, gifted with logic and imagination as a unique combination, making him more powerful in the tech sector. If you want to know any specific information about him, let me know. My pleasure to tell you.
+    </div>
+
+    <!-- Hidden container for the option buttons -->
+    <div class="options-group" id="options-left">
+        <button class="option-button" id="btn-personal-info">personal info</button>
+        <button class="option-button" id="btn-achievements">achivments</button>
+        <button class="option-button" id="btn-tech-skills">tech skills</button>
+    </div>
+
+    <div class="options-group" id="options-right">
+        <button class="option-button" id="btn-non-tech-skills">non tech skills</button>
+        <button class="option-button" id="btn-projects">projects</button>
+        <button class="option-button" id="btn-review">review</button>
+    </div>
+
+    <!-- Hidden container for the personal info photo display -->
+    <div class="info-photo-container" id="personal-info-photo-container">
+        <img src="personal-photo.png" alt="Ved's Photo">
+        <div class="info-text-content">
+            <h3>Contact Info</h3>
+            <p>
+                <a href="mailto:veddixit195@gmail.com" target="_blank">Email: veddixit195@gmail.com</a>
+                <a href="https://www.linkedin.com/in/ved-dixit-2280b2324" target="_blank">LinkedIn Profile</a>
+                <a href="https://www.instagram.com/veddixit707/" target="_blank">Instagram Profile</a>
+                <a href="https://devpost.com/Ved-Dixit" target="_blank">Devpost Profile</a>
+            </p>
+            <h3>Hobbies</h3>
+            <p>
+                Coding, Product Designing, Business Related Books Reading, 
+                Playing Chess, Swimming, Martial Arts, and Healthy Communication.
+            </p>
+            <h3>Current Status</h3>
+            <p>
+                Studying B.Tech at Vellore Institute of Technology, Bhopal with a specialization in CSE (AI & ML).
+            </p>
+            <button class="option-button" id="btn-details">Details</button>
+        </div>
+    </div>
+
+    <!-- Hidden container for the left-side background in the personal info section -->
+    <div class="info-background-container" id="personal-info-background-container">
+        <!-- This container will hold the background image via CSS -->
+    </div>
+
+    <!-- Hidden container for the achievements text panel (left side) -->
+    <div class="info-text-container" id="achievements-text-container">
+        <div class="achievements-content">
+            <h2>Tech Achievements</h2>
+
+            <h3>Hackathons & Competitions</h3>
+            <p>Successfully developed and submitted four major projects on <a href="https://devpost.com/Ved-Dixit" target="_blank">Devpost</a>, with three earning recognition in international hackathons.</p>
+            <p>Achieved national-level recognition in the Google On-Campus Solution Challenge. <span class="certificate-link" id="google-cert-link">View Certificate & Badge</span>.</p>
+            <p>Shortlisted in the 'Together 6.0' funding competition (currently in progress).</p>
+            <p>Secured the 11th All India position in the All India Robotics Competition at IIT Delhi, participating with a team of five as the youngest contestant in 5th grade.</p>
+
+            <h3>Platform Ratings & Skills</h3>
+            <p>Earned multiple gold medals and consistent 5-star ratings in various languages on <a href="https://www.hackerrank.com/profile/veddixit195" target="_blank">HackerRank</a>, demonstrating strong problem-solving abilities.</p>
+
+            <p class="conclusion">...but the greatest achievement of all is the thrill when a new project is completed.</p>
+            <button class="option-button" id="btn-achievements-details">Details</button>
+        </div>
+    </div>
+
+    <!-- Hidden container for the achievements background (right side) -->
+    <div class="info-background-container" id="achievements-background-container">
+        <!-- This container will hold the background image via CSS -->
+    </div>
+
+    <!-- Container for tech skills content (RIGHT side) -->
+    <div class="info-text-container" id="tech-skills-content-container">
+        <div class="skills-content">
+            <h2>Technical Skills</h2>
+
+            <h3>Languages & Fundamentals</h3>
+            <p>Python, C++, Java, JavaScript (ES6+), HTML5, CSS3, Data Structures & Algorithms (DSA)</p>
+
+            <h3>App Development</h3>
+            <p>Flutter, Dart</p>
+
+            <h3>Web & Databases</h3>
+            <p>MERN Stack (MongoDB, Express.js, React, Node.js), SQL, NoSQL (MongoDB), Git/GitHub</p>
+
+            <h3>AI/ML & Data Science</h3>
+            <p>Machine Learning, Data Science, Scikit-learn, Hugging Face, NumPy</p>
+
+            <h3>Learning Platforms</h3>
+            <p>Primary: <a href="https://www.coursera.org/user/cd119e979b4492c9c9fc11053bd8c47f" target="_blank">Coursera Profile</a></p>
+            <p>Secondary: Extensive reading of technical books and documentation.</p>
+            <button class="option-button" id="btn-tech-skills-details">Details</button>
+        </div>
+    </div>
+
+    <!-- Container for tech skills background (LEFT side) -->
+    <div class="info-background-container" id="tech-skills-background-container"></div>
+
+    <!-- Container for non-tech skills content (RIGHT side) -->
+    <div class="info-text-container" id="non-tech-skills-content-container">
+        <div class="skills-content">
+            <h2>Non-Technical Skills</h2>
+
+            <h3>Business & Product Strategy</h3>
+            <p>Business Analysis, Marketing Strategy, Product Designing, Market Understanding, Product-Market Fit Analysis, SaaS and Health Tech Knowledge</p>
+
+            <h3>Design & Communication</h3>
+            <p>UI/UX Design, Speech and Debate</p>
+
+            <h3>Personal Attributes</h3>
+            <p>Aptitude, Sports/Games (Chess, Swimming, Martial Arts)</p>
+
+            <h3>Learning Sources</h3>
+            <p>Primary: Extensive reading of business and strategy books.</p>
+            <p>Secondary: Startup India resources, <a href="https://www.coursera.org/user/cd119e979b4492c9c9fc11053bd8c47f" target="_blank">Coursera</a> courses.</p>
+
+            <button class="option-button" id="btn-non-tech-skills-details">Details</button>
+
+        </div>
+    </div>
+
+    <!-- Container for non-tech skills background (LEFT side) -->
+    <div class="info-background-container" id="non-tech-skills-background-container"></div>
+
+    <!-- Container for projects content (RIGHT side) -->
+    <div class="info-text-container" id="projects-content-container">
+        <div class="skills-content">
+            <h2>Projects</h2>
+            <details class="project-slider">
+                <summary>Major Project</summary>
+                <div class="project-details">
+                    <h4>Agro-Connect</h4>
+                    <p><strong>Technology Used:</strong> Python, React, CSS, Machine Learning, Data Science</p>
+                    <ul>
+                        <li>Engineered a full-scale business model website to provide farmers direct access to the open market, successfully bypassing the traditional Mandi system.</li>
+                        <li>Designed and trained <strong>four specialized Machine Learning models</strong> (Crop Quality Prediction using image + 9 factors, Buyer Matching, Farmer Collaboration, Logistics Optimization).</li>
+                        <li>Achieved all-time high predictive accuracy across all four models; preparing to submit model findings for an <em>IEEE research paper</em>.</li>
+                        <li>Developed the responsive frontend interface using <strong>React and CSS</strong> and managed all backend logic and model deployment using <strong>Python</strong>.</li>
+                    </ul>
+                    <p class="code-notice"><em>Code not available for public viewing due to the potential for an IEEE research paper allotment for the ML models.</em></p>
+
+                    <hr class="project-separator">
+
+                    <h4>Go Med Camp (Solo Project)</h4>
+                    <p><strong>Technology Used:</strong> Python, React, Hugging Face (NLP/ML), Voice Enabling</p>
+                    <ul>
+                        <li>Designed and deployed a full-stack social welfare platform to streamline medical camp organization, patient follow-up, and predictive future treatment plans.</li>
+                        <li>Integrated <strong>Hugging Face models</strong> into the Python backend to analyze patient data, triage needs, and provide optimized scheduling for camp administrators.</li>
+                        <li>Developed the <strong>React</strong> frontend with custom <strong>voice-enabled features</strong>, significantly enhancing application accessibility for users with limited technical proficiency.</li>
+                        <li>Focused on improving continuity of care by automating patient outreach and generating tailored follow-up recommendations based on treatment history.</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Ved-Dixit/GoMedCamp" target="_blank">GitHub Repository</a> | 
+                        <a href="https://youtu.be/H_iJxjKWw2o?si=53-6KlShsV13vNxe" target="_blank">Demo Video</a>
+                    </p>
+
+                    <hr class="project-separator">
+
+                    <h4>Growbis (Full SAAS/CRM Suite)</h4>
+                    <p><strong>Tech:</strong> Pure Python (Full-Stack), Hugging Face Models</p>
+                    <ul>
+                        <li>Architected and deployed a comprehensive SAAS/CRM platform with 2 core and 46+ sub-features.</li>
+                        <li>Engineered the entire application using <strong>pure Python</strong>, integrating multiple Hugging Face models for business analysis.</li>
+                        <li>Championed accessibility by incorporating specialized <strong>voice and visual features for specifically abled users</strong>.</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Ved-Dixit/GrowBisss" target="_blank">GitHub Repository</a> | 
+                        <a href="https://youtu.be/F29LLNEr954?si=Lzr73SRpudGe4zj1" target="_blank">Demo Video</a>
+                    </p>
+
+                    <hr class="project-separator">
+
+                    <h4>Auto PIL Generator (Group Project)</h4>
+                    <p><strong>Technology Used:</strong> Python, React, NLP/Legal ML, Voice Assistance</p>
+                    <ul>
+                        <li>Developed a legal-tech platform designed to automatically generate <strong>Public Interest Litigations (PILs)</strong> based on complex case inputs.</li>
+                        <li>Leveraged a specialized ML model trained on a proprietary dataset of over <strong>5,000 legal cases and comprehensive Indian laws</strong>.</li>
+                        <li>Served as the dedicated <strong>full-stack developer</strong>, building and managing the entire Python backend and React frontend architecture.</li>
+                        <li>Integrated fine-tuned <strong>voice assistance capabilities</strong> to simplify input and enhance user experience. Achieved high predictive accuracy prior to halting launch due to government regulation.</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Ved-Dixit/PIL" target="_blank">GitHub Repository</a> | 
+                        <a href="https://youtu.be/JU69uf1whxQ?si=5GJgdbwPVMA-cuIU" target="_blank">Demo Video</a>
+                    </p>
+
+                    <hr class="project-separator">
+
+                    <h4>Crisis-Compass</h4>
+                    <p><strong>Technology Used:</strong> Python, HTML, CSS, JavaScript, Machine Learning (Regression), Mapping APIs</p>
+                    <ul>
+                        <li>Developed a disaster management platform to predict potential damage from natural disasters based on historical trends and local demographics.</li>
+                        <li>Utilized regression-based Machine Learning models to analyze past disaster data and forecast impact scenarios.</li>
+                        <li>Built the user interface with HTML, CSS, and JavaScript, and managed the backend logic and data processing with Python.</li>
+                        <li>The platform provides actionable insights and suggests preventative measures to mitigate damage.</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Ved-Dixit/CrisisCompass" target="_blank">GitHub Repository</a> | 
+                        <a href="https://youtu.be/_4t-_ed8zfk?si=yV1Ai9AJLHrfSaTS" target="_blank">Demo Video</a>
+                    </p>
+
+                    <hr class="project-separator">
+
+                    <h4>Auto Market Researcher (Technical Lead)</h4>
+                    <p><strong>Tech:</strong> Python, React, NLP/ML, Web Scraping</p>
+                    <ul>
+                        <li>Led a team as the primary technical developer for an app that generates comprehensive market research reports.</li>
+                        <li>Engineered the core <strong>Machine Learning and Language Processing pipelines</strong> and implemented robust web scraping modules.</li>
+                    </ul>
+                    <p class="project-links">
+                        <a href="https://github.com/Ved-Dixit/market-research" target="_blank">GitHub Repository</a> | 
+                        <a href="https://youtu.be/eUSKwdVWxrs?si=Qz2GTPFDlCV0xMkS" target="_blank">Demo Video</a>
+                    </p>
+
+                </div>
+            </details>
+            <details class="project-slider">
+                <summary>Minor Project</summary>
+                <div class="project-details">
+                    <p>A collection of over 15 smaller-scale projects built for skill development, API integration practice, and foundational testing. Highlights include:</p>
+                    <ul>
+                        <li><strong>Never Defeat Chess Board:</strong> An interactive chess application.</li>
+                        <li><strong>IoT Based Car:</strong> A project exploring hardware integration and remote control.</li>
+                        <li><strong>E-commerce Website Designs:</strong> Multiple front-end designs for online retail platforms.</li>
+                        <li><strong>Coursera Test Projects:</strong> Including a nursery e-commerce website replication and various small-scale machine learning exercises.</li>
+                        <li><strong>Hospital management project:</strong>A project builded for management of hospital inventory and staff</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="project-slider">
+                <summary>Clones</summary>
+                <div class="project-details">
+                    <p>Developed over 20 different clones of popular websites and platforms to master front-end and back-end technologies. Notable clones include:</p>
+                    <ul>
+                        <li>Amazon</li>
+                        <li>Netflix</li>
+                        <li>Prepladder</li>
+                        <li>Coursera</li>
+                    </ul>
+                </div>
+            </details>
+            <button class="option-button" id="btn-projects-details">Details</button>
+        </div>
+    </div>
+
+    <!-- Container for projects background (LEFT side) -->
+    <div class="info-background-container" id="projects-background-container"></div>
+
+    <!-- Container for review content (RIGHT side) -->
+    <div class="info-text-container" id="review-content-container">
+        <div class="review-content">
+            <h2>A Message from Ved</h2>
+            <p class="review-message">
+                "Hello, I'm Ved Dixit, and this is my latest project. I hope you've enjoyed my journey so far. Your review would be very much appreciated. Whether it's suggestions for the future, any recommendations, or just a rating, it will definitely help me improve my skills."
+            </p>
+            <p class="signature">- Ved Dixit</p>
+
+            <hr class="project-separator">
+
+            <form id="review-form">
+                <h3>Leave a Review</h3>
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="5 stars">★</label>
+                    <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="4 stars">★</label>
+                    <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="3 stars">★</label>
+                    <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="2 stars">★</label>
+                    <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="1 star">★</label>
+                </div>
+                <input type="text" id="review-name" class="review-optional-input" placeholder="Your Name (Optional)">
+                <input type="text" id="review-position" class="review-optional-input" placeholder="Your Position/Company (Optional)">
+                <input type="text" id="review-connection" class="review-optional-input" placeholder="LinkedIn/Email (Optional)">
+                <textarea id="review-comment" placeholder="Write your comment here..." required></textarea>
+                <button type="submit" class="option-button">Submit Review</button>
+            </form>
+
+            <div id="comment-feed-container"></div>
+        </div>
+    </div>
+
+    <!-- Container for review background (LEFT side) -->
+    <div class="info-background-container" id="review-background-container"></div>
+
+
+    <!-- Back button for returning to the options menu -->
+    <div class="back-button-container" id="back-button-container">
+        <button class="option-button" id="btn-back">Back</button>
+    </div>
+
+    <!-- Hidden modal for the certificate popup -->
+    <div class="modal-container" id="certificate-modal">
+        <span class="modal-close" id="modal-close-btn">&times;</span>
+        <img src="google-certificate.jpeg" alt="Google Certificate">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
